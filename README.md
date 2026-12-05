@@ -11,8 +11,8 @@
 <!-- holmes-kit:attest:begin -->
 ![traced files](.ax/badges/traced.svg)
 
-**637/637** source files (100%) trace to an approved spec · **1499/1657** approved A-SPECs (90.4%) are anchored from code.
-Measured at `638d81669e79` (specs `sha256:758c35f14b10`) — reproduce with `holmes-kit attest --exclude docs/goals/probes/`.
+**650/650** source files (100%) trace to an approved spec · **1525/1684** approved A-SPECs (90.5%) are anchored from code.
+Measured at `3d173dc91b8e` (specs `sha256:eb39c17a94b3`) — reproduce with `holmes-kit attest --exclude docs/goals/probes/`.
 <!-- holmes-kit:attest:end -->
 
 ### Push evidence: the supported surface
@@ -72,11 +72,18 @@ The pre-push gate accepts a full `test_run` as evidence only where holmes can ch
 ---
 
 ### 🛡️ Currently Supported Features (Production Features)
+- **OpenAI embeddings for the cloud semantic tier** *(new in 0.41.10)*: beside Gemini, the cloud tier can use OpenAI `text-embedding-3-large`, set up by a person at an interactive terminal with `semantic-key set --provider openai`, `semantic-key use openai` and `semantic-index`; a key being present is not consent, and nothing is sent until the provider is chosen and the first index runs. `semantic-key set`, `unset` and `use` now need an interactive terminal; storing a key merges into `~/.holmes/credentials.json`; the gate protects credentials files and the consent record more strictly; vector cache files record the provider and model that made them. See [OpenAI as the cloud provider](#openai-as-the-cloud-provider).
+- **Unsealing a principle-7 spec under a full profile is a person's act** *(new in 0.41.10 — gate fix)*: as for an ADR or a policy spec; the form for sealing it again shows a short summary of what changed.
+- **Full autonomy profile repairs** *(new in 0.41.10)*: a scope covers the linked worktrees of the scoped checkout (checked at each decision); one rejected entry in the profile file is dropped alone with a diagnostic; a scope holding a Python virtual environment can be issued; `autonomy full --revoke <project directory>` ends one project's profile and `--revoke --all-projects` ends every project's.
+- **Test-run evidence repairs** *(new in 0.41.10)*: a full run reruns one to three failed jest suites once and records both results; a docs-only commit can stand on a full green of at most 24 hours where the project declares `testRun.docsTests`; `test_run` with `verdict: true` reads the last full run's verdict without running; the release test lane stands on a green full `test_run` of the same HEAD; a C# run on a non-English dotnet CLI is judged correctly without the JUnit logger.
+- **Refusals read as hand-offs** *(new in 0.41.10)*: a spec staging or remote push refusal names one act for the person and one for the agent; more refusal texts under autonomy no longer ask a person to type a command; a staging refusal for paths already in the index names the unstage-and-retry route, and an autonomous seal says it is not a person's seal; a staging refusal no longer promises a form the harness does not have, and under a full profile one that needs a person's seal hands off to a person. Verdicts are unchanged.
+- **Session start and tool listing** *(new in 0.41.10)*: every harness starts a session with the same five-line guidance on often refused paths, and the five core MCP tools are marked as always loaded (names, descriptions and schemas unchanged).
+- **Governance fixes** *(new in 0.41.10)*: `seam recover` can rebuild a baseline the ledger witness set aside, from the target remote's tips; a worktree `.mcp.json` with a relative launcher path no longer blocks approval forms; files under `__fixtures__` are read as data; the autonomous seal and spec staging read Files to Touch globs the same way; a guidance refresh re-records only the `AGENTS.md` manifest entry; the MCP supervisor handles an input error from a stopped server.
 - **A write target or a command name that is not written out needs a person** *(new in 0.41.8 — gate fix, upgrade recommended; the hook prevents accidents and is not a security boundary)*: releases up to and including 0.41.7 judged a shell line, or code handed to an interpreter on that line, as if such a target or name were not there, so protected files could be changed. Such a line is now refused with its routes: write the path and the command name out, change files with the editor tools, or have the person approve the command. A variable assigned a written-out value on the same line is read as that value only while the commands in between change no variable. Some ordinary lines are refused as well, such as a redirect to a path taken from the environment, a variable used after a command the gate does not know, or most text piped into a shell. Some shell expansion and binding forms were not judged in 0.41.8; they are refused by default since 0.41.9 (the entry below).
 - **A write target, program name or block the gate cannot settle is refused** *(new in 0.41.9 — gate fix, upgrade recommended)*: releases up to and including 0.41.8 allowed shapes the gate had no rule for. A write target now has to be written out in plain or quoted text, otherwise it needs a person, and further shell writes to code are seen. Some ordinary lines are refused as well; some lines that only looked like a send or a code write are no longer refused for that. The CHANGELOG's [0.41.9] section names what is still not judged.
 - **Windows stagings and unreadable global installs need a person again** *(new in 0.41.9 — gate fix, upgrade recommended on Windows)*: releases 0.41.7 and 0.41.8 could allow some stagings run from a Windows working directory although they reached the protected spec store or another replica's ledger file; a path the gate cannot resolve, or whose location depends on the shell, is now refused. On every platform, a global install or link of a directory the gate cannot read or follow is the owner's.
 - **Windows fixes** *(new in 0.41.9)*: a registry lock left by a stopped runtime-binding setup is recovered automatically only when the machine is positively judged safe for it, and otherwise refused with the hand-removal route; a reviewed setup plan keeps its digest after the hook wrapper file appears; the ledger witness extension check no longer fails on the platform's command-line limit. Targeted tests on a Windows real machine (not the full suite) still show failures; the CHANGELOG's Known limits give the counts.
-- **`init` offers full autonomy at your own terminal** *(new in 0.41.9)*: after a successful install, a person at their own terminal (a TTY, no agent harness, no CI) is asked once per run whether to turn full autonomy on for the project; the default is yes, and the profile has no expiry. Push and publish are on only where a live owner ceiling allows them; the ceiling is only read. `--no-autonomy` skips the question, and `holmes-kit autonomy full --revoke <project directory>` turns the profile off for that project. **Warning:** `--revoke` with no directory turns off the full autonomy profile of every project, not just this one. Nothing is written when the project directory's identity cannot be read reliably or changed while the question was open, or when another project's profile entry carries an expiry.
+- **`init` offers full autonomy at your own terminal** *(new in 0.41.9)*: after a successful install, a person at their own terminal (a TTY, no agent harness, no CI) is asked once per run whether to turn full autonomy on for the project; the default is yes, and the profile has no expiry. Push and publish are on only where a live owner ceiling allows them; the ceiling is only read. `--no-autonomy` skips the question, and `holmes-kit autonomy full --revoke <project directory>` turns the profile off for that project *(0.41.10: `--revoke` with no directory changes nothing and names this form; `--revoke --all-projects` turns off every project's profile)*. Nothing is written when the project directory's identity cannot be read reliably or changed while the question was open, or when another project's profile entry carries an expiry.
 - **Refusals say more about what to do next** *(new in 0.41.9)*: a refusal the gate could not judge, or one over a wiring file, adds the cause and one thing to do instead where the gate recognises the cause; under `full` or `auto`, a gate refusal no longer asks a person to type the known terminal commands, and names the waiting request or says to leave the act undone. Verdicts are unchanged. Some texts still point at a command; the CHANGELOG's Known limits name this.
 - **Scaffold answers name their files** *(new in 0.41.9)*: `spec_create` returns `file` and `spec_slice_init` returns `files`.
 - **Protected-path reads and forced pushes are judged more strictly** *(new in 0.41.8 — gate fix)*: a command over a protected path passes as a read only in forms the gate can prove (what runs and what it is given are written out, and a `git` command is proven aimed inside this worktree), so some reads that passed before are refused with the program and the routes. A lease-protected force needs a person like any other force, as do further ways of writing one and a send line on which a program name is not written out; a plain push is judged as before. A read loop fed by one written-out input file is a read, and `od` is a reading program. The CHANGELOG's Known limits name what these readings do not cover.
@@ -137,7 +144,7 @@ The pre-push gate accepts a full `test_run` as evidence only where holmes can ch
     - Every other act the gate already refuses is refused with a route and never queued: secrets, config, approval or ledger writes (in the forms the gate's text judgement recognises), and a recursive delete outside the scope. A headless benchmark run does not wait on a person for these; from 0.41.8 spec staging raises no form either.
     - **BREAKING: push and publish follow the flags** *(new in 0.40.0)*. A `git push`, an `npm publish` or a forge release write (`gh release create|upload|edit|delete|delete-asset`, `hub release create|edit|delete`, `glab release create|upload|update|delete` *(0.41.3)*) the gate reads in the command's clauses is refused without `--allow-push` or `--allow-publish`, and a grant does not lift it. A help or dry-run form passes, except that a force push with such a flag is still refused while the push flag is off. The gate reads a limited set of command forms; the CHANGELOG's Known limitations name the classes it does not read. A registry write is read where a program takes its subcommand *(0.41)*: `npm publish`, `npm dist-tag add`, a release tool, or a package script that runs one, read from the `package.json` npm would use; the words a program takes as data (`git commit -m "…publish…"`, `gh pr create --body …`, `grep publish`) are never searched. It prevents accidents and does not stop a determined agent — keep two-factor authentication required for publishing on the npm account, and give agents a token without publish rights. Known limits of that reading *(0.41)*: a program the gate's table does not list that runs one of its string arguments as a command; shell functions and aliases; script files a command runs (`./release.sh`, `source`); make variables; words assembled at run time (`npm ${V}lish`); packages inside git-ignored directories; a one-line `case`; `npx -c` or `npm exec -c` behind a wrapper; option variants around `bash -c`; rare wrapper subcommands (`launchctl asuser`, `nix shell -c`); a git alias that pushes without `!`; `foreach` after `git submodule` options; `git subtree push`, `hub push`, `git send-pack`, `git svn dcommit`, `p4 submit`; `script -c` and `flock -c`; `parallel :::`; variable variants (`builtin`/`command` prefixes, `printf -vW`, `${W/a/b}`, CDPATH); `sudo -D` and `--chdir`; contradicting dry-run flag pairs; option-value positions in `git push`; nested git repositories; yarn v1's `publish --dry-run` semantics; a package name after an npm `--no-*` flag that matches a write abbreviation; run valued options outside the gate's table; npm options after `--`; `mise -c`/`--command` and `mise --cd <dir>`; a script run inside an unknown program; wrappers nested nine deep or more; a command of more than 100,000 words; the `.ax` working-directory test harness; the directory where `npm exec -w <ws> -c '…'` runs its `-c` command; a yarn publish option outside the gate's table whose value is read as the folder; valued options after a bare `yarn` outside the table (`--https-proxy`, `--preferred-cache-folder`); a global install whose argument is not literal or is a `file:` spec (`npm i -g "$PWD"`, `$(pwd)`, `file:.`), and `-g --omit dev`; the directory `.` names in `npm i -g --prefix <dir> .`; the aliases `pnpm install-test`/`it`, `pnpm t` and `bun a`. A command too large to judge — more than 400,000 words, a clause of more than 20,000 words, more than 2,000 package directories read, more than eight readings of options the gate does not know, or more than 900 ms — is refused under a full profile whatever its push and publish flags, with its size named and the advice to split it (the longest of 86,000 measured agent commands has 1,553 words). The "more than 100,000 words" limit above is the shell lexer's, where the gate stops reading structure; this budget is the outward judgement's own. Subshell groups nested more than 64 deep are closed the same way, and a refusal lists at most 200 findings and counts the rest. The 1-second bound is the outward judgement's; the hook's whole time on a 1 MB command also includes the other gates (1.3–1.8 s measured). Known limit: in a project that holds no spec file yet, a gate error (a deadline, a crash) lets the command through, so a deadline there does not stop an outward act. In a program it does not know, only standalone words are read (`mytool npm publish` is refused, `claude -p "…npm publish…"` is not). The barrier to an outward act is npm's 2FA and the profile's push flag. With or without the flag, in a repository holding a spec change that no approval staged, the spec-change check refuses a push first, a command that only names a push included; a publish has no such check. Issuing a profile again replaces every flag: one issued with `--no-architecture` returns to approving architecture documents unless the flag is named again.
     - **Not judged.** A plain write outside the scope gets no decision, so REQ-792's criterion that such an act is refused is not met in 0.40.0.
-  - **Revoking.** `--revoke` ends the profile.
+  - **Revoking.** `holmes-kit autonomy full --revoke <project directory>` ends the profile for that project; `--revoke --all-projects` ends every project's *(0.41.10)*.
   - **The agent does not type approval commands.** The agent's refusal tells it to call `approval_ask` with the id. The operator's own screens (the non-TTY hint and the refusal-log footer) still print an `approve --grant <id>` line for a person to paste.
   - **Shell grants** last until they are used.
 - **Approvals happen in the session, not in a separate terminal** *(new in 0.37.0 — gate fix, upgrade recommended; the hook prevents accidents and is not a security boundary)*: a refusal now ends with `Agent: call approval_ask with id "req-…"`. The MCP tool `approval_ask` shows that request in the harness's approval form, and the person's answer is recorded exactly as `holmes-kit approve` records it. That covers shell, config and code-write approvals (on Claude Code today; Codex and Antigravity are a named gap until measured) and a request a run awaits. `review_verdict` records an independent review verdict the same way. The form waits for the person (no 240-second limit). `approve --grant`, `--watch` and `autonomy on` refuse from a process they judge to be an agent's, the session's `!` included, within the limits the CHANGELOG names: through 0.36.1 an agent could approve its own refused command by running the command its refusal printed. A grant the agent itself produced is not told apart from an operator's either.
@@ -382,7 +389,8 @@ limitations say, the same user's agent shell can forge an approval. Skip the pro
 *(new in 0.41.9)* At your own terminal, `init` then asks whether to turn on **full autonomy** for this project,
 defaulting to **Yes**, with no expiry. Judgments in the project then stop waiting for a person; push and publish
 stay as your owner ceiling allows (off without one). Under an agent harness, in CI, without a TTY or with
-`--no-autonomy` it is not asked. Turn it off with `holmes-kit autonomy full --revoke <project directory>`. **Warning:** `--revoke` with no directory turns off the full autonomy profile of every project, not just this one.
+`--no-autonomy` it is not asked. Turn it off with `holmes-kit autonomy full --revoke <project directory>`
+(`--revoke --all-projects` turns off every project's profile).
 
 ### 3. Verify Health
 ```bash
@@ -428,8 +436,10 @@ never treated as a working embedding tier.
 > while npm is still installing dependencies — before Holmes-Kit exists — so `doctor` cannot diagnose
 > it. On x64 the prebuild is used and Node 24 is fine.
 
-**Tier `cloud` — highest recall, explicit consent (`gemini-embedding-001`).** Setting a key IS
-the consent act: with a key present, repository-derived text is sent to Google's embedding API.
+**Tier `cloud` — highest recall, explicit consent.** The default cloud provider is Gemini
+(`gemini-embedding-001`); [OpenAI](#openai-as-the-cloud-provider) can be chosen instead. The recall
+figures above were measured with Gemini. For Gemini, setting a key IS the consent act: with a key
+present, repository-derived text is sent to Google's embedding API.
 
 1. Get a Gemini API key (Google AI Studio → <https://aistudio.google.com/apikey>; the free tier
    is enough to try it).
@@ -437,7 +447,7 @@ the consent act: with a key present, repository-derived text is sent to Google's
    never argv**, lands in `~/.holmes/credentials.json` with `0600` permissions, and no output
    ever contains the value:
    ```bash
-   npx holmes-kit semantic-key set        # hidden prompt on a TTY; or:  echo "$KEY" | npx holmes-kit semantic-key set
+   npx holmes-kit semantic-key set        # hidden prompt; needs an interactive terminal
    npx holmes-kit semantic-key status     # shows the key's SOURCE only, never the value
    npx holmes-kit doctor                  # → semantic tier: cloud (egress: on)
    ```
@@ -455,6 +465,33 @@ the consent act: with a key present, repository-derived text is sent to Google's
 > tree. Holmes-Kit's credential chain has **no project-tree source by design**, and agents are
 > gated from setting keys on their own — consent is meant to stay a human act (the hook is no security boundary
 > against the same user's agent shell — Known limitations).
+
+#### OpenAI as the cloud provider
+
+OpenAI `text-embedding-3-large` is the alternative cloud provider. For OpenAI a key being present is
+**not** consent: nothing is sent until you choose the provider and start the first index. Run all
+three at an interactive terminal:
+
+```bash
+npx holmes-kit semantic-key set --provider openai --env-file <dotenv-path> --env-var <VARIABLE-NAME>
+                                        # stores only the path and the variable name; the value is read at run time
+                                        # without --env-file, the key is entered at a hidden prompt
+npx holmes-kit semantic-key use openai  # optional: --dimensions 256|512|1024|1536|3072 (default 3072)
+npx holmes-kit semantic-index           # first index; after it, every worktree embeds only what its cache lacks
+```
+
+- **Where the key is read from**, in order: `HOLMES_OPENAI_API_KEY`, `OPENAI_API_KEY`, the dotenv
+  file you configured (`--env-var` defaults to `OPENAI_API_KEY`), then the stored key. No environment
+  variable selects the provider, and the Gemini keys are never used for OpenAI or the reverse.
+- **What is sent, and where:** spec prose, file paths and symbol names, to `api.openai.com` only.
+- **Cost estimate** (an estimate, not a measurement of your repository): per 1,000 documents, 40
+  requests and about 28 MB of vector cache per worktree at 3072 dimensions (about 9 MB at 1024); at
+  600–1,000 tokens per document and a list price of $0.13 per million tokens, about $0.08–$0.13.
+  Check OpenAI's current price. `semantic-key use openai` prints your own document count, request
+  count and cache growth. Each worktree builds its own cache.
+- A different model or dimension needs one new `semantic-index`.
+- `npx holmes-kit semantic-key use gemini` switches back;
+  `npx holmes-kit semantic-key unset --provider openai` removes the OpenAI settings.
 
 ---
 
@@ -491,11 +528,13 @@ flowchart LR
 | `holmes-kit ledger rechain [--dry-run]` | Re-chain forked ledger files against the committed mainline; the rewrite applies only to a plan a person approved (`--dry-run` is free) |
 | `holmes-kit autonomy status` | Show the current autonomous-approval posture (project default + session envelope) |
 | `holmes-kit autonomy on --for 2h` | Autonomous spec approval (`auto`) for this session only (expiring; needs a TTY or `HOLMES_APPROVAL`) |
-| `holmes-kit autonomy full --scope <dir>` | Full autonomy inside `<dir>` (decided once in the session approval form, or without a form when the asked flags are within the owner ceiling — 0.41.5): a judgment there ends at once, and spec staging follows the seal judgement with no form *(0.41.8)*; `--allow-push`, `--allow-publish` (without them the gate refuses the pushes and publishes it reads), `--no-architecture`; `--revoke` ends it |
+| `holmes-kit autonomy full --scope <dir>` | Full autonomy inside `<dir>` (decided once in the session approval form, or without a form when the asked flags are within the owner ceiling — 0.41.5): a judgment there ends at once, and spec staging follows the seal judgement with no form *(0.41.8)*; `--allow-push`, `--allow-publish` (without them the gate refuses the pushes and publishes it reads), `--no-architecture`; `--revoke <project directory>` ends it for that project, `--revoke --all-projects` for every project |
 | `holmes-kit autonomy off` | End session autonomy immediately; if the project default in `.mcp.json` still keeps autonomy on, it says so and exits 1 instead of claiming OFF |
 | `holmes-kit semantic-setup` | Download and verify the local `bge-m3` model (retry/recovery; shared across projects) |
 | `holmes-kit semantic-check` | Verify local inference **offline**, without downloading anything |
-| `holmes-kit semantic-key set` | Store the cloud-tier key outside the tree (stdin only, never argv) |
+| `holmes-kit semantic-key set` | Store the cloud-tier key outside the tree (interactive terminal, never argv); `--provider openai` for OpenAI |
+| `holmes-kit semantic-key use gemini\|openai` | Choose the cloud provider; for OpenAI the cost is shown before the choice is recorded |
+| `holmes-kit semantic-index` | Start the first OpenAI index for the chosen model and dimension (interactive terminal) |
 | `holmes-kit approve --status` | The whole approval picture: workspace, delegation, per-request risk/run/subject/grant preview, recent outcomes |
 | `holmes-kit approve --watch` | Resident decision surface: decide with one key as requests arrive (prints the status picture before each new item) |
 | `holmes-kit approve --grant <id>` | Mint the narrow, workspace- and subject-bound grant for one request (`--ttl`, `--rationale`); `<id>` is the id under the request or a prefix of eight or more characters no other request shares — a list number is refused; check the subject digest the decision line names, since a re-filing can carry another subject under the same id |
