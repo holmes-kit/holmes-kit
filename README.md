@@ -11,8 +11,8 @@
 <!-- holmes-kit:attest:begin -->
 ![traced files](.ax/badges/traced.svg)
 
-**671/671** source files (100%) trace to an approved spec · **1613/1780** approved A-SPECs (90.6%) are anchored from code.
-Measured at `8c5cd905c13c` (specs `sha256:e7fc3e8e4914`) — reproduce with `holmes-kit attest --exclude docs/goals/probes/`.
+**672/672** source files (100%) trace to an approved spec · **1622/1789** approved A-SPECs (90.6%) are anchored from code.
+Measured at `e470d7d17b73` (specs `sha256:38b318714ba2`) — reproduce with `holmes-kit attest --exclude docs/goals/probes/`.
 <!-- holmes-kit:attest:end -->
 
 ### Push evidence: the supported surface
