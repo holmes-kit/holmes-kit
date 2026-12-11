@@ -11,8 +11,8 @@
 <!-- holmes-kit:attest:begin -->
 ![traced files](.ax/badges/traced.svg)
 
-**672/672** source files (100%) trace to an approved spec · **1622/1789** approved A-SPECs (90.6%) are anchored from code.
-Measured at `e470d7d17b73` (specs `sha256:38b318714ba2`) — reproduce with `holmes-kit attest --exclude docs/goals/probes/`.
+**680/680** source files (100%) trace to an approved spec · **1631/1798** approved A-SPECs (90.7%) are anchored from code.
+Measured at `7c50a5aa1d52` (specs `sha256:745d3902ca0a`) — reproduce with `holmes-kit attest --exclude docs/goals/probes/`.
 <!-- holmes-kit:attest:end -->
 
 ### Push evidence: the supported surface
@@ -72,6 +72,11 @@ The pre-push gate accepts a full `test_run` as evidence only where holmes can ch
 ---
 
 ### 🛡️ Currently Supported Features (Production Features)
+- **Pending approvals as JSON** *(new in 0.42.3)*: `holmes-kit approve --list --json` lists pending approval requests in a versioned, read-only contract; `--all-repos` adds the registered workspaces.
+- **`test_run` on named files** *(new in 0.42.3)*: `files` runs 1 to 50 named test files, and a file the runner cannot run alone is refused rather than skipped.
+- **Failure placement for Bash jest runs** *(new in 0.42.3)*: with `failurePlacement.bashAdvisory: true`, a red jest run the session's edits explain is placed at its T-SPEC, A-SPEC and anchor (Claude Code only; off by default).
+- **Push seam and guidance-refresh requests** *(new in 0.42.3)*: a seam refusal files a `seam-recover` request, and an `AGENTS.md` guidance skew names a guidance-refresh request; the seal-proof fallback and the overlay auto-apply ship off behind an owner switch.
+- **Install-manifest digest per replica** *(new in 0.42.3)*: only the state root's own replica rows count, so other worktrees no longer change it.
 - **Read-only tools run without a permission prompt** *(new in 0.42.1)*: `init` pre-approves, for Claude Code and Codex, the holmes tools that write nothing under any argument; every holmes tool is approved only after a person's Yes to the full-autonomy question at `init`'s own terminal, and for Codex only in that project. Holmes-Kit's own gates are unchanged.
 - **Stage briefs and failure pointers** *(new in 0.42.1)*: `maintenance_analyze({ stage })` answers only what `plan`, `implement`, `test` or `review` needs; a failing jest test in `test_run` carries the T-SPEC, A-SPEC, anchor and path the repository records.
 - **Smaller spec and repeat reads** *(new in 0.42.1)*: `spec_list` takes `parent`, `slice`, `compact` and `sections`; an unchanged large answer to a repeated call is a short note, and `fresh: true` returns it in full.
@@ -310,6 +315,8 @@ Holmes-Kit prioritizes **CLI-based AI Coding Agents**, whose hooks run as OS pro
 | 🚀 **Antigravity CLI (AGY)** | 🥇 Tier 1 (Native) | AGY Hooks (`hooks.json`), MCP config (`.agents/mcp_config.json`), Governance Skills |
 | 💻 **Codex CLI / Agentic Shell** | 🥇 Tier 1 (Native) | Codex MCP integration (user-level `$CODEX_HOME/config.toml`, normally `~/.codex/config.toml`, shared by every workspace), plugin-packaged gate hooks at the marketplace path Codex reads (`.claude-plugin/marketplace.json`). Hard-gate enforcement was verified on codex-cli 0.152.x; codex-cli 0.155.x removed plugin hooks (`plugin_hooks: removed`), so `init --agent codex` also wires the pre-tool and Stop gates into the user-level `$CODEX_HOME/hooks.json`, preserving your own hooks (REQ-727). **Codex runs that hook only after you trust it once: open `codex` and run `/hooks`.** Holmes never writes that trust, and `doctor` WARNs because it cannot verify it offline (live evidence: `docs/goals/EVIDENCE-live-sessions-2026-09-23.md`). |
 | 🧩 **Google Antigravity SDK** | 🥇 Tier 1 (Native) | Autonomous Agent SDK bindings and a hash-chained provenance ledger (tamper evidence, not prevention) |
+
+> **Note**: failure placement on shell test runs (failurePlacement.bashAdvisory) is Claude Code only; Codex and Antigravity are unsupported.
 
 > **Note**: Holmes-Kit focuses on CLI-based autonomous agents because they let an OS hook refuse (`deny`) an act before a file changes. The hook prevents accidents; it is not a security boundary (see the CHANGELOG's Known limitations).
 
