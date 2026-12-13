@@ -11,8 +11,8 @@
 <!-- holmes-kit:attest:begin -->
 ![traced files](.ax/badges/traced.svg)
 
-**680/680** source files (100%) trace to an approved spec · **1633/1801** approved A-SPECs (90.6%) are anchored from code.
-Measured at `3e8029c5f3a3` (specs `sha256:4327f623c0a6`) — reproduce with `holmes-kit attest --exclude docs/goals/probes/`.
+**680/680** source files (100%) trace to an approved spec · **1637/1807** approved A-SPECs (90.5%) are anchored from code.
+Measured at `395f6713dbd5` (specs `sha256:abb58d30376a`) — reproduce with `holmes-kit attest --exclude docs/goals/probes/`.
 <!-- holmes-kit:attest:end -->
 
 ### Push evidence: the supported surface
@@ -72,6 +72,11 @@ The pre-push gate accepts a full `test_run` as evidence only where holmes can ch
 ---
 
 ### 🛡️ Currently Supported Features (Production Features)
+- **An automatic approval covers only its own act** *(new in 0.42.6 — gate fix, upgrade recommended)*: under full autonomy, changes to hook wiring, protected files and project caps in the same command are checked as usual; `git clean` that includes ignored files, and deleting a project folder that holds a hook file or the governance state, are refused.
+- **`holmes-kit upgrade` with npm 12 and on Windows** *(new in 0.42.6)*: a global upgrade allows the install script of `better-sqlite3` alone, and every upgrade loads the module after the install and ends with exit 1 and one repair line when it does not load.
+- **Refusal records without command text** *(new in 0.42.6)*: the summary in the ledger holds the code, the template name, a fixed sentence and request or spec ids only.
+- **Four more agents are recognised** *(new in 0.42.6)*: an owner act is refused when Gemini CLI, Copilot CLI, Aider or Windsurf is seen among the parent processes, or when a Gemini CLI or Copilot CLI marker is not empty.
+- **The session start names a storage module that does not load** *(new in 0.42.6)*: one line with the repair command, until it is repaired; it never blocks a session.
 - **Less common redirect spellings are refused** *(new in 0.42.4)*: the gate refuses shell redirect spellings that it did not read as a write before, and tells the agent to use the ordinary redirect.
 - **`spec_renumber` in every scanned language** *(new in 0.42.4)*: anchors in Python and other scanned languages move with the renumbered spec.
 - **Pending approvals as JSON** *(new in 0.42.3)*: `holmes-kit approve --list --json` lists pending approval requests in a versioned, read-only contract; `--all-repos` adds the registered workspaces.
@@ -390,6 +395,12 @@ On Windows use `npm.cmd`, and run the two project commands as two lines (PowerSh
 `guardrail.preEditEvidence` in `ax.config.json` to `warn` until it is; an agent cannot change that setting
 (it is the owner's, *new in 0.41.3*), and the texts an agent reads only tell it to ask the owner. `holmes-kit doctor` and `workspace_preflight` (check `native-driver`) report the cause, which differs
 for a Node upgrade (rebuild for the new Node) and a binary from another platform *(new in 0.41.3)*.
+
+**Upgrading from 0.42.4 or earlier on Windows, or anywhere with npm 12** *(new in 0.42.6)*: install the latest version
+directly, because the installed version still runs its old upgrade command. Later upgrades can use `holmes-kit upgrade`.
+```bash
+npm install -g @holmes-lab/holmes-kit@latest --allow-scripts=better-sqlite3
+```
 
 ### 2. Initialize in Your Project
 ```bash
