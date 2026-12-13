@@ -11,8 +11,8 @@
 <!-- holmes-kit:attest:begin -->
 ![traced files](.ax/badges/traced.svg)
 
-**680/680** source files (100%) trace to an approved spec · **1631/1798** approved A-SPECs (90.7%) are anchored from code.
-Measured at `7c50a5aa1d52` (specs `sha256:745d3902ca0a`) — reproduce with `holmes-kit attest --exclude docs/goals/probes/`.
+**680/680** source files (100%) trace to an approved spec · **1633/1801** approved A-SPECs (90.6%) are anchored from code.
+Measured at `3e8029c5f3a3` (specs `sha256:4327f623c0a6`) — reproduce with `holmes-kit attest --exclude docs/goals/probes/`.
 <!-- holmes-kit:attest:end -->
 
 ### Push evidence: the supported surface
@@ -72,6 +72,8 @@ The pre-push gate accepts a full `test_run` as evidence only where holmes can ch
 ---
 
 ### 🛡️ Currently Supported Features (Production Features)
+- **Less common redirect spellings are refused** *(new in 0.42.4)*: the gate refuses shell redirect spellings that it did not read as a write before, and tells the agent to use the ordinary redirect.
+- **`spec_renumber` in every scanned language** *(new in 0.42.4)*: anchors in Python and other scanned languages move with the renumbered spec.
 - **Pending approvals as JSON** *(new in 0.42.3)*: `holmes-kit approve --list --json` lists pending approval requests in a versioned, read-only contract; `--all-repos` adds the registered workspaces.
 - **`test_run` on named files** *(new in 0.42.3)*: `files` runs 1 to 50 named test files, and a file the runner cannot run alone is refused rather than skipped.
 - **Failure placement for Bash jest runs** *(new in 0.42.3)*: with `failurePlacement.bashAdvisory: true`, a red jest run the session's edits explain is placed at its T-SPEC, A-SPEC and anchor (Claude Code only; off by default).
